@@ -18,35 +18,21 @@ import {
   v2EntityRequest,
 } from "../lib/runtime.js";
 
-const ENV_KEYS = [
-  "MAUTIC_ALLOW_AUTOMATION_JOB_COMMANDS",
-  "MAUTIC_ALLOW_MAINTENANCE_COMMANDS",
-  "MAUTIC_ALLOW_WORKSPACE_READ",
-  "MAUTIC_ALLOW_WORKSPACE_WRITE",
-  "MAUTIC_ALLOWED_WORKSPACE_ROOT",
-  "MAUTIC_BASE_URL",
-  "MAUTIC_CONSOLE_TOKEN",
-  "MAUTIC_CONSOLE_URL",
-  "MAUTIC_DEFAULT_API_VERSION",
-  "MAUTIC_REQUEST_TIMEOUT_SECONDS",
-  "MAUTIC_WORKSPACE_DIR",
-];
-
-function withCleanEnv(fn) {
-  const original = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
-  for (const key of ENV_KEYS) delete process.env[key];
+function withMauticEnv(overrides, fn) {
+  const keys = Object.keys(process.env).filter((key) => /^MAUTIC_/i.test(key));
+  const original = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+  for (const key of keys) delete process.env[key];
   try {
+    Object.assign(process.env, overrides);
     fn();
   } finally {
-    for (const key of ENV_KEYS) {
-      if (original[key] === undefined) delete process.env[key];
-      else process.env[key] = original[key];
-    }
+    for (const key of Object.keys(overrides)) delete process.env[key];
+    Object.assign(process.env, original);
   }
 }
 
 test("production defaults keep optional command and workspace capabilities disabled", () => {
-  withCleanEnv(() => {
+  withMauticEnv({}, () => {
     const config = getRuntimeConfig({ pluginConfig: {} });
     assert.equal(config.allowMaintenanceCommands, false);
     assert.equal(config.allowAutomationJobCommands, false);
@@ -56,29 +42,47 @@ test("production defaults keep optional command and workspace capabilities disab
   });
 });
 
-test("local stack config can explicitly opt into maintenance and workspace staging", () => {
-  withCleanEnv(() => {
-    const config = getRuntimeConfig({
+test("plugin settings and deployment environment can opt into maintenance and workspace staging", () => {
+  const baseUrl = "https://mautic.example.test/instance";
+  const inputs = [
+    {
+      name: "plugin settings",
+      env: {},
       pluginConfig: {
-        baseUrl: "http://mautic_web/",
+        baseUrl: `${baseUrl}/`,
         allowMaintenanceCommands: true,
         allowAutomationJobCommands: false,
         allowWorkspaceRead: true,
         allowWorkspaceWrite: true,
       },
+    },
+    {
+      name: "deployment environment",
+      env: {
+        MAUTIC_BASE_URL: `${baseUrl}/`,
+        MAUTIC_ALLOW_MAINTENANCE_COMMANDS: "true",
+        MAUTIC_ALLOW_AUTOMATION_JOB_COMMANDS: "false",
+        MAUTIC_ALLOW_WORKSPACE_READ: "true",
+        MAUTIC_ALLOW_WORKSPACE_WRITE: "true",
+      },
+      pluginConfig: {},
+    },
+  ];
+  for (const { name, env, pluginConfig } of inputs) {
+    withMauticEnv(env, () => {
+      const config = getRuntimeConfig({ pluginConfig });
+      assert.equal(config.baseUrl, baseUrl, name);
+      assert.equal(config.allowMaintenanceCommands, true, name);
+      assert.equal(config.allowWorkspaceRead, true, name);
+      assert.equal(config.allowWorkspaceWrite, true, name);
+      assert.deepEqual(config.allowedConsoleCommands, [
+        "migrations:status",
+        "cache:clear",
+        "mautic:cache:clear",
+        "plugins:reload",
+      ], name);
     });
-    assert.equal(config.baseUrl, "http://mautic_web");
-    assert.equal(config.transportSecurityWarning.level, "warning");
-    assert.equal(config.allowMaintenanceCommands, true);
-    assert.equal(config.allowWorkspaceRead, true);
-    assert.equal(config.allowWorkspaceWrite, true);
-    assert.deepEqual(config.allowedConsoleCommands, [
-      "migrations:status",
-      "cache:clear",
-      "mautic:cache:clear",
-      "plugins:reload",
-    ]);
-  });
+  }
 });
 
 test("transport warning distinguishes HTTPS, private HTTP, and routable HTTP", () => {
@@ -96,20 +100,29 @@ test("authenticated requests refuse unsafe routable HTTP transport", () => {
   );
 });
 
-test("automation commands are separately opt-in", () => {
-  withCleanEnv(() => {
-    const policy = resolveConsoleCommands({
-      allowMaintenanceCommands: true,
-      allowAutomationJobCommands: true,
-    });
-    assert.equal(policy.mode, "capabilityToggles");
-    assert.ok(policy.commands.includes("webhooks:process"));
-    assert.ok(policy.commands.includes("campaigns:trigger"));
+test("automation jobs and workspace writes are separate opt-ins", () => {
+  withMauticEnv({
+    MAUTIC_ALLOW_AUTOMATION_JOB_COMMANDS: "true",
+    MAUTIC_ALLOW_WORKSPACE_WRITE: "true",
+  }, () => {
+    const config = getRuntimeConfig({});
+    assert.equal(config.consolePermissionMode, "capabilityToggles");
+    assert.equal(config.allowMaintenanceCommands, false);
+    assert.equal(config.allowAutomationJobCommands, true);
+    assert.equal(config.allowWorkspaceRead, false);
+    assert.equal(config.allowWorkspaceWrite, true);
+    assert.deepEqual(config.allowedConsoleCommands, [
+      "migrations:status",
+      "webhooks:process",
+      "campaigns:rebuild",
+      "campaigns:trigger",
+      "segments:update",
+    ]);
   });
 });
 
 test("legacy console policy is still accepted when no capability toggles are present", () => {
-  withCleanEnv(() => {
+  withMauticEnv({}, () => {
     const policy = resolveConsoleCommands({ consoleCommandPolicy: "readOnly" });
     assert.equal(policy.mode, "legacyPolicy");
     assert.deepEqual(policy.commands, ["migrations:status"]);
