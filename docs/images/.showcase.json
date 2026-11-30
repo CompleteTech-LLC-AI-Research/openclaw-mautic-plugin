@@ -1,0 +1,94 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "fingerprint": "7118cd28c4716d6ea38acb1dff1f817a8c445cd0868df1e3848e5fa44857f9f5",
+ "inputs": {
+  "description": "OpenClaw plugin for controlled Mautic CRM operations: typed API tools, webhooks and guarded maintenance",
+  "icon_sha256": null,
+  "language": "JavaScript",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "CompleteTech-LLC-AI-Research",
+  "repo": "openclaw-mautic-plugin",
+  "topics": [
+   "clawhub",
+   "complete-tech-ai-research",
+   "crm",
+   "mautic",
+   "mautic-api",
+   "openclaw",
+   "openclaw-plugin",
+   "webhooks"
+  ],
+  "type": "plugin",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 94357,
+   "chips": [
+    {
+     "box": [
+      520,
+      240.8,
+      89.0,
+      38
+     ],
+     "kind": "key",
+     "source": "type",
+     "text": "Plugin"
+    },
+    {
+     "box": [
+      621.0,
+      240.8,
+      130.7,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "JavaScript"
+    },
+    {
+     "box": [
+      763.7,
+      240.8,
+      191.5,
+      38
+     ],
+     "kind": "attr",
+     "source": "manifest",
+     "text": "No dependencies"
+    },
+    {
+     "box": [
+      967.1,
+      240.8,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "7118cd28c4716d6ea38acb1dff1f817a8c445cd0868df1e3848e5fa44857f9f5",
+   "icon_source": "org-mark",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1248537028,
+   "scale": 1,
+   "sha256": "05321129fc697fd159c190796dda0d8600176fc1bd8dbafb5879836bbf81f3d0"
+  },
+  "card.svg": {
+   "bytes": 23674,
+   "fingerprint": "7118cd28c4716d6ea38acb1dff1f817a8c445cd0868df1e3848e5fa44857f9f5",
+   "repository_id": 1248537028,
+   "sha256": "1678f56272bc53db229b58b42a83e4f74d5e86d402b794df9620f29bd43898d4"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}

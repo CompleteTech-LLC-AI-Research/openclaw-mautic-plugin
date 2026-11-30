@@ -1,10 +1,40 @@
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="openclaw-mautic-plugin by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech AI Research** · [All repositories](https://github.com/CompleteTech-LLC-AI-Research) · [Docs](docs/) · [Contributing](https://github.com/CompleteTech-LLC-AI-Research/.github/blob/main/CONTRIBUTING.md) · [Security](SECURITY.md)
+<!-- showcase:nav:end -->
+
+<div align="center">
+
 # Mautic Control for OpenClaw
+
+<!-- showcase:badges:start -->
+![Language JavaScript](https://img.shields.io/badge/language-JavaScript-1E3A8A)
+![Type Plugin](https://img.shields.io/badge/type-Plugin-005ADD)
+![License MIT](https://img.shields.io/badge/license-MIT-64748B)
+[![CI](https://github.com/CompleteTech-LLC-AI-Research/openclaw-mautic-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/CompleteTech-LLC-AI-Research/openclaw-mautic-plugin/actions/workflows/ci.yml)
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=231d55ef5f353f14a0ad329ef85d63c07d6523bcaecd28be0135ccd2d0395506 -->
+**OpenClaw plugin for controlled Mautic CRM operations: typed API tools, webhooks and guarded maintenance**
+<!-- showcase:tagline:end -->
+
+</div>
+
+---
+
+## About
 
 Controlled Mautic CRM operations from OpenClaw: typed API tools, webhook discovery, conservative console maintenance, and guarded workspace staging.
 
 Status: pre-1.0 (package version `0.1.14`), published on ClawHub. It is for operators who let an OpenClaw agent work in a Mautic 7.x instance and want that access narrow and policy-gated.
 
-[![CI](https://github.com/CompleteTech-LLC-AI-Research/openclaw-mautic-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/CompleteTech-LLC-AI-Research/openclaw-mautic-plugin/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-14b8a6?style=flat-square)](LICENSE)
+[![CI](https://github.com/CompleteTech-LLC-AI-Research/openclaw-mautic-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/CompleteTech-LLC-AI-Research/openclaw-mautic-plugin/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
 ![Mautic Control overview](docs/openclaw-mautic-control.png)
 
@@ -20,7 +50,20 @@ openclaw plugins install clawhub:@completetech/openclaw-mautic-plugin
 
 After installation, configure the non-secret connection settings in OpenClaw and provide Mautic credentials through environment variables or your platform secret store.
 
-## What You Can Do
+## Quick Start
+
+1. Set `baseUrl` to your authorized Mautic instance. Provide API credentials through your approved secret store.
+2. Enable `mautic_status` for the intended OpenClaw agent, then call it to check reachability and the effective policy.
+3. Add API tools only when the agent needs them. Keep console automation and workspace writes disabled for the initial connection check.
+
+## Usage
+
+Use the status tool before your first CRM request. Webhook discovery lists supported event names. The [tool reference](#tools) explains which tools require credentials and which capabilities need explicit opt-in.
+
+
+## Notes
+
+### What You Can Do
 
 | Workflow | Tools | Default Safety |
 | --- | --- | --- |
@@ -30,7 +73,7 @@ After installation, configure the non-secret connection settings in OpenClaw and
 | Run maintenance commands | `mautic_console` | Optional bridge, allowlisted commands only |
 | Stage import/export files | `mautic_workspace_file` | Off by default, bounded to one workspace root |
 
-## Good Fits
+### Good Fits
 
 - Inspect Mautic health before generating CRM workflow documents.
 - Read or update contacts, companies, segments, campaigns, emails, forms, webhooks, and related API entities through policy-gated calls.
@@ -38,7 +81,7 @@ After installation, configure the non-secret connection settings in OpenClaw and
 - Run narrow Mautic maintenance or automation jobs from a private console bridge when an operator enables them.
 - Stage CSV, JSON, or Markdown files in a dedicated workspace directory.
 
-## Conservative by Default
+### Conservative by Default
 
 The plugin starts narrow. API access requires credentials, maintenance commands are off, automation jobs are off, and workspace read/write are off until explicitly enabled.
 
@@ -50,7 +93,7 @@ The plugin starts narrow. API access requires credentials, maintenance commands 
 | Workspace read/write | Off | A dedicated staging directory is configured |
 | Filesystem boundary | Always on | Every path must remain under `allowedWorkspaceRoot` |
 
-## Production Setup
+### Production Setup
 
 | Step | Setting | Guidance |
 | --- | --- | --- |
@@ -61,13 +104,13 @@ The plugin starts narrow. API access requires credentials, maintenance commands 
 | Guard file staging | `workspaceRoot`, `allowedWorkspaceRoot` | Use a dedicated staging directory, not a home directory or secrets path. |
 | Limit agent exposure | OpenClaw profiles | Prefer explicit tool allowlists for agents that process untrusted input. |
 
-## Secure Transport
+### Secure Transport
 
 Authenticated tools send Mautic API credentials with each request. Use `https://` for production, hosted, routed, or cross-host deployments.
 
 Plain `http://` is acceptable only for a trusted loopback address or private container network such as `http://mautic_web`. The plugin reports a transport warning for non-HTTPS `baseUrl` values, and authenticated API tools refuse to send credentials to routable plain-HTTP hosts.
 
-## Tools
+### Tools
 
 | Tool | What It Does | Requires |
 | --- | --- | --- |
@@ -78,7 +121,7 @@ Plain `http://` is acceptable only for a trusted loopback address or private con
 | `mautic_console` | Runs allowlisted Mautic console commands through the private bridge. | Console bridge and token |
 | `mautic_workspace_file` | Lists, reads, writes, or deletes files under a guarded workspace root. | Workspace toggles |
 
-## Required Secrets
+### Required Secrets
 
 Never store these values in the plugin UI, README, or source control.
 
@@ -90,7 +133,7 @@ Never store these values in the plugin UI, README, or source control.
 
 OAuth2 is preferred for external production integrations where available. The local verification stack uses Basic auth only for loopback automation.
 
-## Plugin Settings
+### Plugin Settings
 
 These settings are non-secret and can be configured in OpenClaw.
 
@@ -122,7 +165,7 @@ MAUTIC_ALLOW_WORKSPACE_READ
 MAUTIC_ALLOW_WORKSPACE_WRITE
 ```
 
-## Console Bridge
+### Console Bridge
 
 The console bridge is optional. It is needed only for `mautic_console`; API, entity, webhook, status, and workspace tools can run without it.
 
@@ -134,7 +177,7 @@ The console bridge is optional. It is needed only for `mautic_console`; API, ent
 | Public access | Do not expose the bridge directly to the public internet. |
 | Command scope | Keep execution limited to the plugin and bridge allowlists. |
 
-## Local Docker Stack
+### Local Docker Stack
 
 The companion Docker stack uses explicit local settings:
 
@@ -153,7 +196,7 @@ allowWorkspaceWrite=true
 
 These are local-stack defaults, not production defaults. Do not expose the local stack's loopback credentials or Basic auth settings publicly.
 
-## Compatibility
+### Compatibility
 
 This release was verified against Mautic Community `7.1.1`, the latest GitHub release checked on 2026-05-26. Mautic's own release page lists Mautic 7 as the actively supported series.
 
@@ -167,7 +210,7 @@ This release was verified against Mautic Community `7.1.1`, the latest GitHub re
 
 Validate against your exact Mautic instance before broad rollout, especially if custom plugins, nonstandard API routing, or reverse proxies are involved.
 
-## Verify
+### Verify
 
 ```bash
 npm run lint
@@ -185,7 +228,7 @@ node scripts/audit.mjs --live
 docker compose exec -T openclaw sh -lc 'openclaw security audit --deep --json'
 ```
 
-## Publish
+### Publish
 
 The package is published on ClawHub as `@completetech/openclaw-mautic-plugin`.
 
@@ -205,7 +248,7 @@ Optional publish environment variables are `CLAWHUB_OWNER`, `CLAWHUB_CHANGELOG`,
 
 See `docs/TRUSTED_PUBLISHING.md` for the trusted publisher workflow and verification commands.
 
-## Limits
+### Limits
 
 - Pre-1.0 release: validate in the target environment before broad rollout.
 - `mautic_console` cannot run arbitrary shell or Mautic console commands.
@@ -215,3 +258,21 @@ See `docs/TRUSTED_PUBLISHING.md` for the trusted publisher workflow and verifica
 ## License
 
 MIT. See [LICENSE](LICENSE). Security reports: see [SECURITY.md](SECURITY.md).
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->
