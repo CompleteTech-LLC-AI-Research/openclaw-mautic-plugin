@@ -23,6 +23,18 @@
   "visibility": "public"
  },
  "outputs": {
+  "README.md": {
+   "bytes": 13560,
+   "fingerprint": "913eafa287ab9f67330e43075b68903ca101d273d147ec4ac992bb4fe3c6a23f",
+   "repository_id": 1248537028,
+   "sha256": "4350f5ab32ca6ab31cfaef1d91c0f7c325cebff978276ea39e643a4499a18f57",
+   "staged_description": {
+    "live_description_sha256": "500a175c74eb480c5019ba18229fb1f7c9985b6045d9687c4a52a4aa9714e140",
+    "sha256": "ae680f7b76edac9a3ade547bed6cf2e032d4ddee8aefd73638f75e9f1ca8be54",
+    "text": "Build Mautic Control for OpenClaw from its source and development instructions."
+   },
+   "tagline_sha256": "b04969e53d556dc14d7103527989a0203ed0cbd164df38a097e5928a9f068256"
+  },
   "banner.png": {
    "bytes": 94357,
    "chips": [
@@ -82,10 +94,15 @@
    "sha256": "05321129fc697fd159c190796dda0d8600176fc1bd8dbafb5879836bbf81f3d0"
   },
   "card.svg": {
-   "bytes": 23674,
-   "fingerprint": "7118cd28c4716d6ea38acb1dff1f817a8c445cd0868df1e3848e5fa44857f9f5",
+   "bytes": 26656,
+   "fingerprint": "d460bf68458ebc20d308bab03d07032d44749b7eb4b3b1e2ede61f95718c1557",
    "repository_id": 1248537028,
-   "sha256": "1678f56272bc53db229b58b42a83e4f74d5e86d402b794df9620f29bd43898d4"
+   "sha256": "7128ac2241fb116000b9e2df5df3fe306cada7eb0ead467d6e8a09796eb82468",
+   "staged_description": {
+    "live_description_sha256": "500a175c74eb480c5019ba18229fb1f7c9985b6045d9687c4a52a4aa9714e140",
+    "sha256": "ae680f7b76edac9a3ade547bed6cf2e032d4ddee8aefd73638f75e9f1ca8be54",
+    "text": "Build Mautic Control for OpenClaw from its source and development instructions."
+   }
   }
  },
  "schema": 1,

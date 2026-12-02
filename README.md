@@ -20,8 +20,8 @@
 <!-- showcase:badges:end -->
 
 <!-- showcase:tagline:start -->
-<!-- showcase:tagline:generated sha256=231d55ef5f353f14a0ad329ef85d63c07d6523bcaecd28be0135ccd2d0395506 -->
-**OpenClaw plugin for controlled Mautic CRM operations: typed API tools, webhooks and guarded maintenance**
+<!-- showcase:tagline:generated sha256=032cae22409b3c2d368ab58997cd19949d92e3c876a4730ecf1300f88cee4d47 -->
+**Build Mautic Control for OpenClaw from its source and development instructions.**
 <!-- showcase:tagline:end -->
 
 </div>
